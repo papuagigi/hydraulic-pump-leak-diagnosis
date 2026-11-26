@@ -1,0 +1,122 @@
+{
+  "E1_P": {
+    "val_macro_f1_mean": 0.8156977117084816,
+    "val_macro_f1_sd": 0.008059581449967847,
+    "val_macro_f1_runs": [
+      0.824490437271602,
+      0.8086607361140685,
+      0.8139419617397743
+    ],
+    "weak_missed_mean": 2.3333333333333335,
+    "normal_false_alarm_mean": 2.6666666666666665,
+    "n_weak": 103,
+    "n_normal": 101,
+    "best_epochs": [
+      59,
+      52,
+      59
+    ],
+    "train_time_s_mean": 32.29381799697876,
+    "n_params": 75411
+  },
+  "E1_F": {
+    "val_macro_f1_mean": 0.997810405964756,
+    "val_macro_f1_sd": 0.0018962440584960798,
+    "val_macro_f1_runs": [
+      1.0,
+      0.9967156089471342,
+      0.9967156089471342
+    ],
+    "weak_missed_mean": 0.0,
+    "normal_false_alarm_mean": 0.6666666666666666,
+    "n_weak": 103,
+    "n_normal": 101,
+    "best_epochs": [
+      42,
+      57,
+      60
+    ],
+    "train_time_s_mean": 20.394275108973186,
+    "n_params": 75315
+  },
+  "E1_PF": {
+    "val_macro_f1_mean": 0.9945788868521052,
+    "val_macro_f1_sd": 0.0018782108376903658,
+    "val_macro_f1_runs": [
+      0.9967476579170732,
+      0.9934945417618685,
+      0.9934944608773738
+    ],
+    "weak_missed_mean": 0.0,
+    "normal_false_alarm_mean": 0.3333333333333333,
+    "n_weak": 103,
+    "n_normal": 101,
+    "best_epochs": [
+      16,
+      40,
+      15
+    ],
+    "train_time_s_mean": 40.597846587498985,
+    "n_params": 88387
+  },
+  "E2_P": {
+    "val_macro_f1_mean": 0.8990362203648358,
+    "val_macro_f1_sd": 0.03528408578355645,
+    "val_macro_f1_runs": [
+      0.917165804782255,
+      0.9215697720402622,
+      0.85837308427199
+    ],
+    "weak_missed_mean": 0.3333333333333333,
+    "normal_false_alarm_mean": 1.0,
+    "n_weak": 103,
+    "n_normal": 101,
+    "best_epochs": [
+      26,
+      38,
+      55
+    ],
+    "train_time_s_mean": 30.912978013356526,
+    "n_params": 75411
+  },
+  "E2_F": {
+    "val_macro_f1_mean": 0.9879847126570301,
+    "val_macro_f1_sd": 0.0037465481695154097,
+    "val_macro_f1_runs": [
+      0.9836585714686268,
+      0.9901477832512317,
+      0.9901477832512317
+    ],
+    "weak_missed_mean": 0.0,
+    "normal_false_alarm_mean": 1.0,
+    "n_weak": 103,
+    "n_normal": 101,
+    "best_epochs": [
+      33,
+      21,
+      50
+    ],
+    "train_time_s_mean": 17.705832958221436,
+    "n_params": 75315
+  },
+  "E2_PF": {
+    "val_macro_f1_mean": 1.0,
+    "val_macro_f1_sd": 0.0,
+    "val_macro_f1_runs": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "weak_missed_mean": 0.0,
+    "normal_false_alarm_mean": 0.0,
+    "n_weak": 103,
+    "n_normal": 101,
+    "best_epochs": [
+      59,
+      57,
+      55
+    ],
+    "train_time_s_mean": 35.71647302309672,
+    "n_params": 88387
+  }
+}

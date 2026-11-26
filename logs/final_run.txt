@@ -1,0 +1,18 @@
+baseline P: LR C=100.0 test F1=0.7433
+baseline F: LR C=1000.0 test F1=0.9483
+baseline PF: LR C=1.0 test F1=0.9905
+CNN P seed 0: best_ep=41 val F1=0.9058 test F1=0.8572 (31s)
+CNN P seed 1: best_ep=36 val F1=0.9120 test F1=0.8755 (30s)
+CNN P seed 2: best_ep=53 val F1=0.9641 test F1=0.8946 (30s)
+CNN P seed 3: best_ep=40 val F1=0.9643 test F1=0.9217 (31s)
+CNN P seed 4: best_ep=44 val F1=0.9135 test F1=0.8325 (33s)
+CNN F seed 0: best_ep=22 val F1=0.9869 test F1=0.9937 (19s)
+CNN F seed 1: best_ep=43 val F1=0.9901 test F1=0.9935 (19s)
+CNN F seed 2: best_ep=41 val F1=0.9869 test F1=0.9904 (18s)
+CNN F seed 3: best_ep=34 val F1=0.9869 test F1=0.9935 (18s)
+CNN F seed 4: best_ep=48 val F1=0.9869 test F1=0.9872 (18s)
+CNN PF seed 0: best_ep=49 val F1=1.0000 test F1=1.0000 (34s)
+CNN PF seed 1: best_ep=56 val F1=1.0000 test F1=1.0000 (39s)
+CNN PF seed 2: best_ep=58 val F1=1.0000 test F1=1.0000 (39s)
+CNN PF seed 3: best_ep=60 val F1=1.0000 test F1=1.0000 (38s)
+CNN PF seed 4: best_ep=56 val F1=1.0000 test F1=1.0000 (37s)

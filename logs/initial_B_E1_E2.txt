@@ -1,0 +1,29 @@
+device: mps
+[B] P: majority F1=0.165  LR best C=100.0 F1=0.7845  RF F1=0.8406
+[B] F: majority F1=0.165  LR best C=100.0 F1=0.9545  RF F1=0.9870
+[B] PF: majority F1=0.165  LR best C=1.0 F1=0.9739  RF F1=0.9870
+[E1_P] seed 100: val F1=0.8245 best_ep=59 weak_missed=[0, 103] FA=[1, 101] (35s)
+[E1_P] seed 101: val F1=0.8087 best_ep=52 weak_missed=[2, 103] FA=[4, 101] (32s)
+[E1_P] seed 102: val F1=0.8139 best_ep=59 weak_missed=[5, 103] FA=[3, 101] (30s)
+[E1_P] mean val F1 = 0.8157 ± 0.0081
+[E1_F] seed 100: val F1=1.0000 best_ep=42 weak_missed=[0, 103] FA=[0, 101] (20s)
+[E1_F] seed 101: val F1=0.9967 best_ep=57 weak_missed=[0, 103] FA=[1, 101] (20s)
+[E1_F] seed 102: val F1=0.9967 best_ep=60 weak_missed=[0, 103] FA=[1, 101] (22s)
+[E1_F] mean val F1 = 0.9978 ± 0.0019
+[E1_PF] seed 100: val F1=0.9967 best_ep=16 weak_missed=[0, 103] FA=[0, 101] (44s)
+[E1_PF] seed 101: val F1=0.9935 best_ep=40 weak_missed=[0, 103] FA=[0, 101] (41s)
+[E1_PF] seed 102: val F1=0.9935 best_ep=15 weak_missed=[0, 103] FA=[1, 101] (37s)
+[E1_PF] mean val F1 = 0.9946 ± 0.0019
+[E2_P] seed 100: val F1=0.9172 best_ep=26 weak_missed=[0, 103] FA=[0, 101] (30s)
+[E2_P] seed 101: val F1=0.9216 best_ep=38 weak_missed=[1, 103] FA=[2, 101] (31s)
+[E2_P] seed 102: val F1=0.8584 best_ep=55 weak_missed=[0, 103] FA=[1, 101] (32s)
+[E2_P] mean val F1 = 0.8990 ± 0.0353
+[E2_F] seed 100: val F1=0.9837 best_ep=33 weak_missed=[0, 103] FA=[1, 101] (18s)
+[E2_F] seed 101: val F1=0.9901 best_ep=21 weak_missed=[0, 103] FA=[1, 101] (18s)
+[E2_F] seed 102: val F1=0.9901 best_ep=50 weak_missed=[0, 103] FA=[1, 101] (17s)
+[E2_F] mean val F1 = 0.9880 ± 0.0037
+[E2_PF] seed 100: val F1=1.0000 best_ep=59 weak_missed=[0, 103] FA=[0, 101] (35s)
+[E2_PF] seed 101: val F1=1.0000 best_ep=57 weak_missed=[0, 103] FA=[0, 101] (38s)
+[E2_PF] seed 102: val F1=1.0000 best_ep=55 weak_missed=[0, 103] FA=[0, 101] (35s)
+[E2_PF] mean val F1 = 1.0000 ± 0.0000
+normalisation for E3-E5: timestep

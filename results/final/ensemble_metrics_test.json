@@ -1,0 +1,569 @@
+{
+  "LR_P": {
+    "macro_f1": 0.743279569892473,
+    "accuracy": 0.7413249211356467,
+    "precision": [
+      0.9479166666666666,
+      0.5797101449275363,
+      0.7710843373493976
+    ],
+    "recall": [
+      0.8125,
+      0.7843137254901961,
+      0.6213592233009708
+    ],
+    "f1": [
+      0.875,
+      0.6666666666666666,
+      0.6881720430107527
+    ],
+    "support": [
+      112,
+      102,
+      103
+    ],
+    "confusion": [
+      [
+        91,
+        21,
+        0
+      ],
+      [
+        3,
+        80,
+        19
+      ],
+      [
+        2,
+        37,
+        64
+      ]
+    ],
+    "weak_missed_as_normal": [
+      3,
+      102
+    ],
+    "normal_false_alarm": [
+      21,
+      112
+    ],
+    "severe_missed_as_normal": [
+      2,
+      103
+    ],
+    "weak_detected_but_called_severe": [
+      19,
+      102
+    ],
+    "severe_detected_but_called_weak": [
+      37,
+      103
+    ],
+    "leak_detection_recall": 0.975609756097561,
+    "leak_detection_precision": 0.9049773755656109
+  },
+  "LR_F": {
+    "macro_f1": 0.9482936507936509,
+    "accuracy": 0.9495268138801262,
+    "precision": [
+      0.9910714285714286,
+      0.8981481481481481,
+      0.9587628865979382
+    ],
+    "recall": [
+      0.9910714285714286,
+      0.9509803921568627,
+      0.9029126213592233
+    ],
+    "f1": [
+      0.9910714285714286,
+      0.9238095238095239,
+      0.93
+    ],
+    "support": [
+      112,
+      102,
+      103
+    ],
+    "confusion": [
+      [
+        111,
+        1,
+        0
+      ],
+      [
+        1,
+        97,
+        4
+      ],
+      [
+        0,
+        10,
+        93
+      ]
+    ],
+    "weak_missed_as_normal": [
+      1,
+      102
+    ],
+    "normal_false_alarm": [
+      1,
+      112
+    ],
+    "severe_missed_as_normal": [
+      0,
+      103
+    ],
+    "weak_detected_but_called_severe": [
+      4,
+      102
+    ],
+    "severe_detected_but_called_weak": [
+      10,
+      103
+    ],
+    "leak_detection_recall": 0.9951219512195122,
+    "leak_detection_precision": 0.9951219512195122
+  },
+  "LR_PF": {
+    "macro_f1": 0.9905197444831592,
+    "accuracy": 0.9905362776025236,
+    "precision": [
+      0.9910714285714286,
+      0.9805825242718447,
+      1.0
+    ],
+    "recall": [
+      0.9910714285714286,
+      0.9901960784313726,
+      0.9902912621359223
+    ],
+    "f1": [
+      0.9910714285714286,
+      0.9853658536585366,
+      0.9951219512195122
+    ],
+    "support": [
+      112,
+      102,
+      103
+    ],
+    "confusion": [
+      [
+        111,
+        1,
+        0
+      ],
+      [
+        1,
+        101,
+        0
+      ],
+      [
+        0,
+        1,
+        102
+      ]
+    ],
+    "weak_missed_as_normal": [
+      1,
+      102
+    ],
+    "normal_false_alarm": [
+      1,
+      112
+    ],
+    "severe_missed_as_normal": [
+      0,
+      103
+    ],
+    "weak_detected_but_called_severe": [
+      0,
+      102
+    ],
+    "severe_detected_but_called_weak": [
+      1,
+      103
+    ],
+    "leak_detection_recall": 0.9951219512195122,
+    "leak_detection_precision": 0.9951219512195122
+  },
+  "RF_P": {
+    "macro_f1": 0.8855216588059726,
+    "accuracy": 0.889589905362776,
+    "precision": [
+      0.9910714285714286,
+      0.7899159663865546,
+      0.8953488372093024
+    ],
+    "recall": [
+      0.9910714285714286,
+      0.9215686274509803,
+      0.7475728155339806
+    ],
+    "f1": [
+      0.9910714285714286,
+      0.8506787330316742,
+      0.8148148148148148
+    ],
+    "support": [
+      112,
+      102,
+      103
+    ],
+    "confusion": [
+      [
+        111,
+        0,
+        1
+      ],
+      [
+        0,
+        94,
+        8
+      ],
+      [
+        1,
+        25,
+        77
+      ]
+    ],
+    "weak_missed_as_normal": [
+      0,
+      102
+    ],
+    "normal_false_alarm": [
+      1,
+      112
+    ],
+    "severe_missed_as_normal": [
+      1,
+      103
+    ],
+    "weak_detected_but_called_severe": [
+      8,
+      102
+    ],
+    "severe_detected_but_called_weak": [
+      25,
+      103
+    ],
+    "leak_detection_recall": 0.9951219512195122,
+    "leak_detection_precision": 0.9951219512195122
+  },
+  "RF_F": {
+    "macro_f1": 0.9936580673591653,
+    "accuracy": 0.9936908517350158,
+    "precision": [
+      1.0,
+      1.0,
+      0.9809523809523809
+    ],
+    "recall": [
+      0.9910714285714286,
+      0.9901960784313726,
+      1.0
+    ],
+    "f1": [
+      0.9955156950672646,
+      0.9950738916256158,
+      0.9903846153846154
+    ],
+    "support": [
+      112,
+      102,
+      103
+    ],
+    "confusion": [
+      [
+        111,
+        0,
+        1
+      ],
+      [
+        0,
+        101,
+        1
+      ],
+      [
+        0,
+        0,
+        103
+      ]
+    ],
+    "weak_missed_as_normal": [
+      0,
+      102
+    ],
+    "normal_false_alarm": [
+      1,
+      112
+    ],
+    "severe_missed_as_normal": [
+      0,
+      103
+    ],
+    "weak_detected_but_called_severe": [
+      1,
+      102
+    ],
+    "severe_detected_but_called_weak": [
+      0,
+      103
+    ],
+    "leak_detection_recall": 1.0,
+    "leak_detection_precision": 0.9951456310679612
+  },
+  "RF_PF": {
+    "macro_f1": 0.9904063399584829,
+    "accuracy": 0.9905362776025236,
+    "precision": [
+      1.0,
+      0.9901960784313726,
+      0.9807692307692307
+    ],
+    "recall": [
+      0.9910714285714286,
+      0.9901960784313726,
+      0.9902912621359223
+    ],
+    "f1": [
+      0.9955156950672646,
+      0.9901960784313726,
+      0.9855072463768116
+    ],
+    "support": [
+      112,
+      102,
+      103
+    ],
+    "confusion": [
+      [
+        111,
+        0,
+        1
+      ],
+      [
+        0,
+        101,
+        1
+      ],
+      [
+        0,
+        1,
+        102
+      ]
+    ],
+    "weak_missed_as_normal": [
+      0,
+      102
+    ],
+    "normal_false_alarm": [
+      1,
+      112
+    ],
+    "severe_missed_as_normal": [
+      0,
+      103
+    ],
+    "weak_detected_but_called_severe": [
+      1,
+      102
+    ],
+    "severe_detected_but_called_weak": [
+      1,
+      103
+    ],
+    "leak_detection_recall": 1.0,
+    "leak_detection_precision": 0.9951456310679612
+  },
+  "CNN_P": {
+    "macro_f1": 0.9118932212697882,
+    "accuracy": 0.9148264984227129,
+    "precision": [
+      1.0,
+      0.8260869565217391,
+      0.9222222222222223
+    ],
+    "recall": [
+      1.0,
+      0.9313725490196079,
+      0.8058252427184466
+    ],
+    "f1": [
+      1.0,
+      0.8755760368663594,
+      0.8601036269430051
+    ],
+    "support": [
+      112,
+      102,
+      103
+    ],
+    "confusion": [
+      [
+        112,
+        0,
+        0
+      ],
+      [
+        0,
+        95,
+        7
+      ],
+      [
+        0,
+        20,
+        83
+      ]
+    ],
+    "weak_missed_as_normal": [
+      0,
+      102
+    ],
+    "normal_false_alarm": [
+      0,
+      112
+    ],
+    "severe_missed_as_normal": [
+      0,
+      103
+    ],
+    "weak_detected_but_called_severe": [
+      7,
+      102
+    ],
+    "severe_detected_but_called_weak": [
+      20,
+      103
+    ],
+    "leak_detection_recall": 1.0,
+    "leak_detection_precision": 1.0
+  },
+  "CNN_F": {
+    "macro_f1": 1.0,
+    "accuracy": 1.0,
+    "precision": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "recall": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "f1": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "support": [
+      112,
+      102,
+      103
+    ],
+    "confusion": [
+      [
+        112,
+        0,
+        0
+      ],
+      [
+        0,
+        102,
+        0
+      ],
+      [
+        0,
+        0,
+        103
+      ]
+    ],
+    "weak_missed_as_normal": [
+      0,
+      102
+    ],
+    "normal_false_alarm": [
+      0,
+      112
+    ],
+    "severe_missed_as_normal": [
+      0,
+      103
+    ],
+    "weak_detected_but_called_severe": [
+      0,
+      102
+    ],
+    "severe_detected_but_called_weak": [
+      0,
+      103
+    ],
+    "leak_detection_recall": 1.0,
+    "leak_detection_precision": 1.0
+  },
+  "CNN_PF": {
+    "macro_f1": 1.0,
+    "accuracy": 1.0,
+    "precision": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "recall": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "f1": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "support": [
+      112,
+      102,
+      103
+    ],
+    "confusion": [
+      [
+        112,
+        0,
+        0
+      ],
+      [
+        0,
+        102,
+        0
+      ],
+      [
+        0,
+        0,
+        103
+      ]
+    ],
+    "weak_missed_as_normal": [
+      0,
+      102
+    ],
+    "normal_false_alarm": [
+      0,
+      112
+    ],
+    "severe_missed_as_normal": [
+      0,
+      103
+    ],
+    "weak_detected_but_called_severe": [
+      0,
+      102
+    ],
+    "severe_detected_but_called_weak": [
+      0,
+      103
+    ],
+    "leak_detection_recall": 1.0,
+    "leak_detection_precision": 1.0
+  }
+}

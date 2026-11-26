@@ -1,0 +1,134 @@
+{
+  "n_boot": 2000,
+  "n_groups_by_class": {
+    "0": 13,
+    "1": 12,
+    "2": 13
+  },
+  "CNN_F_macro_f1": {
+    "point": 0.9916437977597164,
+    "ci95": [
+      0.9798990490712232,
+      0.9993981715750767
+    ]
+  },
+  "CNN_F_weak_missed": {
+    "point": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "CNN_F_normal_FA": {
+    "point": 0.6,
+    "ci95": [
+      0.0,
+      1.8
+    ]
+  },
+  "CNN_P_macro_f1": {
+    "point": 0.8762973417111135,
+    "ci95": [
+      0.7985675925191436,
+      0.9416147137779098
+    ]
+  },
+  "CNN_P_weak_missed": {
+    "point": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "CNN_P_normal_FA": {
+    "point": 3.2,
+    "ci95": [
+      0.4,
+      7.804999999999972
+    ]
+  },
+  "CNN_PF_macro_f1": {
+    "point": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ]
+  },
+  "CNN_PF_weak_missed": {
+    "point": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "CNN_PF_normal_FA": {
+    "point": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_P_macro_f1": {
+    "point": 0.12370265828888649,
+    "ci95": [
+      0.05838528622209009,
+      0.20143240748085642
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_P_weak_missed": {
+    "point": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_P_normal_FA": {
+    "point": -3.2,
+    "ci95": [
+      -7.805,
+      -0.4
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_F_macro_f1": {
+    "point": 0.00835620224028355,
+    "ci95": [
+      0.0006018284249232897,
+      0.020100950928776885
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_F_weak_missed": {
+    "point": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_F_normal_FA": {
+    "point": -0.6,
+    "ci95": [
+      -1.8,
+      0.0
+    ]
+  },
+  "diff_CNN_F_minus_CNN_P_macro_f1": {
+    "point": 0.11534645604860294,
+    "ci95": [
+      0.05005303778438149,
+      0.1944112679860326
+    ]
+  },
+  "diff_CNN_F_minus_CNN_P_weak_missed": {
+    "point": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "diff_CNN_F_minus_CNN_P_normal_FA": {
+    "point": -2.6,
+    "ci95": [
+      -7.6,
+      1.0
+    ]
+  }
+}

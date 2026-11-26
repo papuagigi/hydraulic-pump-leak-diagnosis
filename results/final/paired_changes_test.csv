@@ -1,0 +1,16 @@
+pair,seed,weak_missed_by_CNN_P_detected_by_CNN_PF,weak_detected_by_CNN_P_missed_by_CNN_PF,weak_both_missed,severe_missed_by_CNN_P_detected_by_CNN_PF,severe_detected_by_CNN_P_missed_by_CNN_PF,severe_both_missed,severity_wrong_by_CNN_P_fixed_by_CNN_PF,severity_right_by_CNN_P_wrong_by_CNN_PF,weak_called_severe_by_CNN_P_fixed_by_CNN_PF,severe_called_weak_by_CNN_P_fixed_by_CNN_PF,normal_FA_by_CNN_P_fixed_by_CNN_PF,normal_ok_by_CNN_P_FA_by_CNN_PF,n_weak,n_severe,n_normal,weak_missed_by_CNN_F_detected_by_CNN_PF,weak_detected_by_CNN_F_missed_by_CNN_PF,severe_missed_by_CNN_F_detected_by_CNN_PF,severe_detected_by_CNN_F_missed_by_CNN_PF,severity_wrong_by_CNN_F_fixed_by_CNN_PF,severity_right_by_CNN_F_wrong_by_CNN_PF,weak_called_severe_by_CNN_F_fixed_by_CNN_PF,severe_called_weak_by_CNN_F_fixed_by_CNN_PF,normal_FA_by_CNN_F_fixed_by_CNN_PF,normal_ok_by_CNN_F_FA_by_CNN_PF,weak_missed_by_CNN_P_detected_by_CNN_F,weak_detected_by_CNN_P_missed_by_CNN_F,severe_missed_by_CNN_P_detected_by_CNN_F,severe_detected_by_CNN_P_missed_by_CNN_F,severity_wrong_by_CNN_P_fixed_by_CNN_F,severity_right_by_CNN_P_wrong_by_CNN_F,weak_called_severe_by_CNN_P_fixed_by_CNN_F,severe_called_weak_by_CNN_P_fixed_by_CNN_F,normal_FA_by_CNN_P_fixed_by_CNN_F,normal_ok_by_CNN_P_FA_by_CNN_F
+CNN_P->CNN_PF,0,0.0,0.0,0,0.0,0.0,0,37.0,0.0,15.0,22.0,8.0,0.0,102,103,112,,,,,,,,,,,,,,,,,,,,
+CNN_P->CNN_PF,1,0.0,0.0,0,1.0,0.0,0,35.0,0.0,5.0,30.0,2.0,0.0,102,103,112,,,,,,,,,,,,,,,,,,,,
+CNN_P->CNN_PF,2,0.0,0.0,0,0.0,0.0,0,27.0,0.0,15.0,12.0,6.0,0.0,102,103,112,,,,,,,,,,,,,,,,,,,,
+CNN_P->CNN_PF,3,0.0,0.0,0,1.0,0.0,0,23.0,0.0,7.0,16.0,0.0,0.0,102,103,112,,,,,,,,,,,,,,,,,,,,
+CNN_P->CNN_PF,4,0.0,0.0,0,1.0,0.0,0,50.0,0.0,16.0,34.0,0.0,0.0,102,103,112,,,,,,,,,,,,,,,,,,,,
+CNN_F->CNN_PF,0,,,0,,,0,,,,,,,102,103,112,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,,,,,,,,,,
+CNN_F->CNN_PF,1,,,0,,,0,,,,,,,102,103,112,0.0,0.0,0.0,0.0,2.0,0.0,2.0,0.0,0.0,0.0,,,,,,,,,,
+CNN_F->CNN_PF,2,,,0,,,0,,,,,,,102,103,112,0.0,0.0,0.0,0.0,2.0,0.0,0.0,2.0,1.0,0.0,,,,,,,,,,
+CNN_F->CNN_PF,3,,,0,,,0,,,,,,,102,103,112,0.0,0.0,0.0,0.0,2.0,0.0,2.0,0.0,0.0,0.0,,,,,,,,,,
+CNN_F->CNN_PF,4,,,0,,,0,,,,,,,102,103,112,0.0,0.0,0.0,0.0,3.0,0.0,3.0,0.0,1.0,0.0,,,,,,,,,,
+CNN_P->CNN_F,0,,,0,,,0,,,,,,,102,103,112,,,,,,,,,,,0.0,0.0,0.0,0.0,36.0,0.0,14.0,22.0,8.0,1.0
+CNN_P->CNN_F,1,,,0,,,0,,,,,,,102,103,112,,,,,,,,,,,0.0,0.0,1.0,0.0,34.0,1.0,4.0,30.0,2.0,0.0
+CNN_P->CNN_F,2,,,0,,,0,,,,,,,102,103,112,,,,,,,,,,,0.0,0.0,0.0,0.0,26.0,1.0,15.0,11.0,6.0,1.0
+CNN_P->CNN_F,3,,,0,,,0,,,,,,,102,103,112,,,,,,,,,,,0.0,0.0,1.0,0.0,22.0,1.0,6.0,16.0,0.0,0.0
+CNN_P->CNN_F,4,,,0,,,0,,,,,,,102,103,112,,,,,,,,,,,0.0,0.0,1.0,0.0,49.0,2.0,15.0,34.0,0.0,1.0

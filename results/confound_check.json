@@ -1,0 +1,30 @@
+{
+  "n_settings": 48,
+  "TS1_weak_minus_normal_q25_q50_q75_C": [
+    -0.271,
+    0.078,
+    0.211
+  ],
+  "TS1_severe_minus_normal_q25_q50_q75_C": [
+    -0.504,
+    0.035,
+    0.316
+  ],
+  "F_weak_minus_normal_q25_q50_q75_lpm": [
+    -0.495,
+    -0.204,
+    -0.189
+  ],
+  "F_severe_minus_normal_q25_q50_q75_lpm": [
+    -1.178,
+    -0.301,
+    -0.286
+  ],
+  "F_change_within_10cycle_group_q25_q50_q75_lpm": [
+    -0.0069,
+    -0.0009,
+    0.0061
+  ],
+  "n_settings_flow_lower_weak": 48,
+  "n_settings_flow_lower_severe": 48
+}

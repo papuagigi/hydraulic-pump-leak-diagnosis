@@ -1,0 +1,104 @@
+{
+  "source": {
+    "zip_sha256": "24128aad2ee45eea7e6b63ebbd9992cdf25d0483a2cebefbfc13bc69079af1f2",
+    "zip_bytes": 76601704,
+    "zip_members": {
+      "CE.txt": 911516,
+      "CP.txt": 779343,
+      "description.txt": 4044,
+      "EPS1.txt": 87411594,
+      "FS1.txt": 7581926,
+      "FS2.txt": 8271923,
+      "profile.txt": 31196,
+      "PS1.txt": 91391892,
+      "PS2.txt": 82373611,
+      "PS3.txt": 69916801,
+      "PS4.txt": 46698180,
+      "PS5.txt": 77776429,
+      "PS6.txt": 77875407,
+      "SE.txt": 824838,
+      "TS1.txt": 904586,
+      "TS2.txt": 910594,
+      "TS3.txt": 908805,
+      "TS4.txt": 910127,
+      "VS1.txt": 778499,
+      "documentation.txt": 4719
+    },
+    "crc_ok": true
+  },
+  "line_counts": {
+    "PS1.txt": 2205,
+    "FS1.txt": 2205,
+    "profile.txt": 2205
+  },
+  "PS1": {
+    "shape": [
+      2205,
+      6000
+    ],
+    "n_nan": 0,
+    "n_inf": 0,
+    "min": 133.13,
+    "max": 191.92,
+    "mean": 160.48531465910807,
+    "p001": 140.54,
+    "p999": 191.6,
+    "n_cycles_zero_std": 0,
+    "n_cycles_negative_values": 0,
+    "n_cycles_mean_absz_gt4": 11,
+    "cycle_mean_range": [
+      155.39154666666667,
+      180.92270833333333
+    ],
+    "n_duplicate_rows": 0
+  },
+  "FS1": {
+    "shape": [
+      2205,
+      600
+    ],
+    "n_nan": 0,
+    "n_inf": 0,
+    "min": 0.0,
+    "max": 20.479,
+    "mean": 6.1985493620559335,
+    "p001": 0.0,
+    "p999": 20.257001000000166,
+    "n_cycles_zero_std": 0,
+    "n_cycles_negative_values": 0,
+    "n_cycles_mean_absz_gt4": 4,
+    "cycle_mean_range": [
+      2.018571666666667,
+      6.722706666666666
+    ],
+    "n_duplicate_rows": 0
+  },
+  "profile_unique": {
+    "cooler": {
+      "3": 732,
+      "20": 732,
+      "100": 741
+    },
+    "valve": {
+      "73": 360,
+      "80": 360,
+      "90": 360,
+      "100": 1125
+    },
+    "pump": {
+      "0": 1221,
+      "1": 492,
+      "2": 492
+    },
+    "accumulator": {
+      "90": 808,
+      "100": 399,
+      "115": 399,
+      "130": 599
+    },
+    "stable": {
+      "0": 1449,
+      "1": 756
+    }
+  }
+}

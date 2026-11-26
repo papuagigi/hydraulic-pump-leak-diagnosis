@@ -1,0 +1,32 @@
+{
+  "CNN_P->CNN_PF": {
+    "weak_missed_by_a_detected_by_b": 0,
+    "weak_detected_by_a_missed_by_b": 0,
+    "severe_missed_by_a_detected_by_b": 0,
+    "severe_detected_by_a_missed_by_b": 0,
+    "normal_FA_by_a_fixed_by_b": 0,
+    "normal_ok_by_a_FA_by_b": 0,
+    "severity_wrong_by_a_fixed_by_b": 27,
+    "severity_right_by_a_wrong_by_b": 0
+  },
+  "CNN_F->CNN_PF": {
+    "weak_missed_by_a_detected_by_b": 0,
+    "weak_detected_by_a_missed_by_b": 0,
+    "severe_missed_by_a_detected_by_b": 0,
+    "severe_detected_by_a_missed_by_b": 0,
+    "normal_FA_by_a_fixed_by_b": 0,
+    "normal_ok_by_a_FA_by_b": 0,
+    "severity_wrong_by_a_fixed_by_b": 0,
+    "severity_right_by_a_wrong_by_b": 0
+  },
+  "CNN_P->CNN_F": {
+    "weak_missed_by_a_detected_by_b": 0,
+    "weak_detected_by_a_missed_by_b": 0,
+    "severe_missed_by_a_detected_by_b": 0,
+    "severe_detected_by_a_missed_by_b": 0,
+    "normal_FA_by_a_fixed_by_b": 0,
+    "normal_ok_by_a_FA_by_b": 0,
+    "severity_wrong_by_a_fixed_by_b": 27,
+    "severity_right_by_a_wrong_by_b": 0
+  }
+}

@@ -1,0 +1,81 @@
+{
+ "gear_pump_animation.gif": {
+  "title": "Gear pump animation.gif",
+  "page": "https://commons.wikimedia.org/wiki/File:Gear_pump_animation.gif",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "artist": "Jahobr",
+  "desc": "Animation of Gear pump.",
+  "bytes": 289763
+ },
+ "internal_gear_pump_cutaway.jpg": {
+  "title": "Internal gear pump (cut-away) (01).JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Internal_gear_pump_(cut-away)_(01).JPG",
+  "license": "CC BY 2.5",
+  "license_url": "https://creativecommons.org/licenses/by/2.5",
+  "artist": "S.J. de Waard",
+  "desc": "Construction &amp; shipping industry 2010",
+  "bytes": 139402
+ },
+ "gear_pump_exploded.png": {
+  "title": "Gear pump exploded.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gear_pump_exploded.svg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Д.Ильин, Duk, cmglee",
+  "desc": "An exploded view of an external gear pump by Duk, vectorised by Д.Ильин and made multilingual by cmglee.",
+  "bytes": 268274
+ },
+ "turbine_flowmeter.png": {
+  "title": "Turbine flow.PNG",
+  "page": "https://commons.wikimedia.org/wiki/File:Turbine_flow.PNG",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "artist": "Ruben Castelnuovo (myself)",
+  "desc": "Schematic of a turbine flowmeter",
+  "bytes": 47839
+ },
+ "hydraulic_power_unit.jpg": {
+  "title": "Hydraulic power unit. Hydraulisches Lenkaggregat. Spielvogel.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hydraulic_power_unit._Hydraulisches_Lenkaggregat._Spielvogel.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "artist": "Spielvogel For a gallery of some more of my uploaded pictures see: here. All images can be used free of charge.",
+  "desc": "Removed hydraulic power unit. Weber-Hydraulik, Güglingen, Germany. Photo taken at exhibition IAA 2014 in Hanover, Germany.",
+  "bytes": 132718
+ },
+ "excavator.jpg": {
+  "title": "Caterpillar 330 excavator on a pile of dirt.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Caterpillar_330_excavator_on_a_pile_of_dirt.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Matthew T Rader",
+  "desc": "A Caterpillar 330 excavator on a pile of dirt",
+  "bytes": 128329
+ },
+ "injection_molding_robot.jpg": {
+  "title": "Injection Molding Machine with a robot arm.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Injection_Molding_Machine_with_a_robot_arm.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "The robotic engineer1",
+  "desc": "Injection Molding Machine with a robot arm",
+  "bytes": 183754
+ },
+ "pressure_sensor_ru.jpg": {
+  "title": "Датчик давления.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA_%D0%B4%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F.JPG",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Weberman2010",
+  "desc": "датчик давления",
+  "bytes": 215375
+ },
+ "sdg09_icon.png": {
+  "title": "E-Goal-09",
+  "page": "https://www.un.org/sustainabledevelopment/news/communications-material/",
+  "license": "UN SDG icon guidelines (informational use; link + disclaimer required)",
+  "artist": "United Nations",
+  "bytes": 78634
+ }
+}

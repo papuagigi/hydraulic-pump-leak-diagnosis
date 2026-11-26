@@ -1,0 +1,175 @@
+{
+  "A_leak_missed_by_P_detected_by_PF": {
+    "rule": "A_leak_missed_by_P_detected_by_PF",
+    "n_cycles": 1,
+    "n_cycle_seed_pairs": 3,
+    "reverse_cycle_seed_pairs": 0,
+    "candidate_ids": [
+      344
+    ],
+    "cycle_id": 344,
+    "y_true": 2,
+    "P_wrong_seeds": 3,
+    "P_pred_by_seed": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "PF_pred_by_seed": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "P_prob": [
+      0.3643,
+      0.5485,
+      0.0873
+    ],
+    "F_prob": [
+      0.0009,
+      0.0099,
+      0.9891
+    ],
+    "PF_prob": [
+      0.0007,
+      0.0147,
+      0.9846
+    ],
+    "cooler": 3,
+    "valve": 100,
+    "accumulator": 115,
+    "stable": 1,
+    "group_id": 17
+  },
+  "C_normal_FA_by_P_not_PF": {
+    "rule": "C_normal_FA_by_P_not_PF",
+    "n_cycles": 11,
+    "n_cycle_seed_pairs": 16,
+    "reverse_cycle_seed_pairs": 0,
+    "candidate_ids": [
+      334,
+      426,
+      429,
+      1776,
+      1779,
+      1781,
+      1782,
+      1783,
+      1784,
+      1785,
+      1787
+    ],
+    "cycle_id": 1781,
+    "y_true": 0,
+    "P_wrong_seeds": 2,
+    "P_pred_by_seed": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "PF_pred_by_seed": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "P_prob": [
+      0.6317,
+      0.3514,
+      0.0169
+    ],
+    "F_prob": [
+      0.9993,
+      0.0004,
+      0.0003
+    ],
+    "PF_prob": [
+      0.9992,
+      0.0003,
+      0.0005
+    ],
+    "cooler": 100,
+    "valve": 90,
+    "accumulator": 130,
+    "stable": 0,
+    "group_id": 144
+  },
+  "E_weak_called_severe_by_P_not_PF": {
+    "rule": "E_weak_called_severe_by_P_not_PF",
+    "n_cycles": 26,
+    "n_cycle_seed_pairs": 58,
+    "reverse_cycle_seed_pairs": 0,
+    "candidate_ids": [
+      672,
+      673,
+      674,
+      677,
+      678,
+      681,
+      1719,
+      1723,
+      1724,
+      1725,
+      1728,
+      1731,
+      1732,
+      1733,
+      1735,
+      1849,
+      1983,
+      1984,
+      1985,
+      1986,
+      1987,
+      1988,
+      2005,
+      2009,
+      2010,
+      2012
+    ],
+    "cycle_id": 674,
+    "y_true": 1,
+    "P_wrong_seeds": 5,
+    "P_pred_by_seed": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "PF_pred_by_seed": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "P_prob": [
+      0.0,
+      0.0548,
+      0.9452
+    ],
+    "F_prob": [
+      0.0086,
+      0.5977,
+      0.3936
+    ],
+    "PF_prob": [
+      0.0008,
+      0.9977,
+      0.0015
+    ],
+    "cooler": 3,
+    "valve": 90,
+    "accumulator": 90,
+    "stable": 0,
+    "group_id": 57
+  }
+}

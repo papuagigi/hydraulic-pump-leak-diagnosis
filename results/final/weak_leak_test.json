@@ -1,0 +1,385 @@
+{
+  "note": "added 2026-11-26; saved test predictions only; group bootstrap within class, seed 0",
+  "n_boot": 2000,
+  "n_weak_test": 102,
+  "per_seed": {
+    "CNN_P": {
+      "0": {
+        "weak_recall": 0.8529411764705882,
+        "weak_precision": 0.7435897435897436,
+        "weak_f1": 0.7945205479452054,
+        "weak_not_identified": 15.0,
+        "weak_called_severe": 15.0,
+        "weak_called_normal": 0.0
+      },
+      "1": {
+        "weak_recall": 0.9509803921568627,
+        "weak_precision": 0.751937984496124,
+        "weak_f1": 0.8398268398268398,
+        "weak_not_identified": 5.0,
+        "weak_called_severe": 5.0,
+        "weak_called_normal": 0.0
+      },
+      "2": {
+        "weak_recall": 0.8529411764705882,
+        "weak_precision": 0.8365384615384616,
+        "weak_f1": 0.8446601941747574,
+        "weak_not_identified": 15.0,
+        "weak_called_severe": 15.0,
+        "weak_called_normal": 0.0
+      },
+      "3": {
+        "weak_recall": 0.9313725490196079,
+        "weak_precision": 0.8558558558558559,
+        "weak_f1": 0.892018779342723,
+        "weak_not_identified": 7.0,
+        "weak_called_severe": 7.0,
+        "weak_called_normal": 0.0
+      },
+      "4": {
+        "weak_recall": 0.8431372549019608,
+        "weak_precision": 0.7166666666666667,
+        "weak_f1": 0.7747747747747747,
+        "weak_not_identified": 16.0,
+        "weak_called_severe": 16.0,
+        "weak_called_normal": 0.0
+      }
+    },
+    "CNN_F": {
+      "0": {
+        "weak_recall": 0.9901960784313726,
+        "weak_precision": 1.0,
+        "weak_f1": 0.9950738916256158,
+        "weak_not_identified": 1.0,
+        "weak_called_severe": 1.0,
+        "weak_called_normal": 0.0
+      },
+      "1": {
+        "weak_recall": 0.9803921568627451,
+        "weak_precision": 1.0,
+        "weak_f1": 0.99009900990099,
+        "weak_not_identified": 2.0,
+        "weak_called_severe": 2.0,
+        "weak_called_normal": 0.0
+      },
+      "2": {
+        "weak_recall": 1.0,
+        "weak_precision": 0.9807692307692307,
+        "weak_f1": 0.9902912621359222,
+        "weak_not_identified": 0.0,
+        "weak_called_severe": 0.0,
+        "weak_called_normal": 0.0
+      },
+      "3": {
+        "weak_recall": 0.9803921568627451,
+        "weak_precision": 1.0,
+        "weak_f1": 0.99009900990099,
+        "weak_not_identified": 2.0,
+        "weak_called_severe": 2.0,
+        "weak_called_normal": 0.0
+      },
+      "4": {
+        "weak_recall": 0.9705882352941176,
+        "weak_precision": 1.0,
+        "weak_f1": 0.9850746268656716,
+        "weak_not_identified": 3.0,
+        "weak_called_severe": 3.0,
+        "weak_called_normal": 0.0
+      }
+    },
+    "CNN_PF": {
+      "0": {
+        "weak_recall": 1.0,
+        "weak_precision": 1.0,
+        "weak_f1": 1.0,
+        "weak_not_identified": 0.0,
+        "weak_called_severe": 0.0,
+        "weak_called_normal": 0.0
+      },
+      "1": {
+        "weak_recall": 1.0,
+        "weak_precision": 1.0,
+        "weak_f1": 1.0,
+        "weak_not_identified": 0.0,
+        "weak_called_severe": 0.0,
+        "weak_called_normal": 0.0
+      },
+      "2": {
+        "weak_recall": 1.0,
+        "weak_precision": 1.0,
+        "weak_f1": 1.0,
+        "weak_not_identified": 0.0,
+        "weak_called_severe": 0.0,
+        "weak_called_normal": 0.0
+      },
+      "3": {
+        "weak_recall": 1.0,
+        "weak_precision": 1.0,
+        "weak_f1": 1.0,
+        "weak_not_identified": 0.0,
+        "weak_called_severe": 0.0,
+        "weak_called_normal": 0.0
+      },
+      "4": {
+        "weak_recall": 1.0,
+        "weak_precision": 1.0,
+        "weak_f1": 1.0,
+        "weak_not_identified": 0.0,
+        "weak_called_severe": 0.0,
+        "weak_called_normal": 0.0
+      }
+    }
+  },
+  "CNN_P_weak_recall": {
+    "point": 0.8862745098039214,
+    "ci95": [
+      0.7764705882352942,
+      0.9647280202403542
+    ]
+  },
+  "CNN_P_weak_precision": {
+    "point": 0.7809177424293704,
+    "ci95": [
+      0.6509163871136052,
+      0.9203830207692906
+    ]
+  },
+  "CNN_P_weak_f1": {
+    "point": 0.82916022721286,
+    "ci95": [
+      0.7277947439989485,
+      0.9182907636743176
+    ]
+  },
+  "CNN_P_weak_not_identified": {
+    "point": 11.6,
+    "ci95": [
+      3.6,
+      22.8
+    ]
+  },
+  "CNN_P_weak_called_severe": {
+    "point": 11.6,
+    "ci95": [
+      3.6,
+      22.8
+    ]
+  },
+  "CNN_P_weak_called_normal": {
+    "point": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "CNN_F_weak_recall": {
+    "point": 0.9843137254901961,
+    "ci95": [
+      0.9529411764705882,
+      1.0
+    ]
+  },
+  "CNN_F_weak_precision": {
+    "point": 0.9961538461538462,
+    "ci95": [
+      0.9906542056074766,
+      1.0
+    ]
+  },
+  "CNN_F_weak_f1": {
+    "point": 0.990127560085838,
+    "ci95": [
+      0.9727490076616043,
+      1.0
+    ]
+  },
+  "CNN_F_weak_not_identified": {
+    "point": 1.6,
+    "ci95": [
+      0.0,
+      4.8
+    ]
+  },
+  "CNN_F_weak_called_severe": {
+    "point": 1.6,
+    "ci95": [
+      0.0,
+      4.8
+    ]
+  },
+  "CNN_F_weak_called_normal": {
+    "point": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "CNN_PF_weak_recall": {
+    "point": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ]
+  },
+  "CNN_PF_weak_precision": {
+    "point": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ]
+  },
+  "CNN_PF_weak_f1": {
+    "point": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ]
+  },
+  "CNN_PF_weak_not_identified": {
+    "point": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "CNN_PF_weak_called_severe": {
+    "point": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "CNN_PF_weak_called_normal": {
+    "point": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_P_weak_recall": {
+    "point": 0.11372549019607858,
+    "ci95": [
+      0.035271979759645675,
+      0.22352941176470575
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_P_weak_precision": {
+    "point": 0.2190822575706296,
+    "ci95": [
+      0.07961697923070941,
+      0.3490836128863948
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_P_weak_f1": {
+    "point": 0.17083977278714002,
+    "ci95": [
+      0.08170923632568233,
+      0.2722052560010515
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_P_weak_not_identified": {
+    "point": -11.6,
+    "ci95": [
+      -22.8,
+      -3.6
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_P_weak_called_severe": {
+    "point": -11.6,
+    "ci95": [
+      -22.8,
+      -3.6
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_P_weak_called_normal": {
+    "point": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "diff_CNN_F_minus_CNN_P_weak_recall": {
+    "point": 0.09803921568627472,
+    "ci95": [
+      0.028822393822393863,
+      0.20543156059285067
+    ]
+  },
+  "diff_CNN_F_minus_CNN_P_weak_precision": {
+    "point": 0.21523610372447577,
+    "ci95": [
+      0.07673097075845282,
+      0.34630037432007876
+    ]
+  },
+  "diff_CNN_F_minus_CNN_P_weak_f1": {
+    "point": 0.16096733287297804,
+    "ci95": [
+      0.07279716977945977,
+      0.26166368453419225
+    ]
+  },
+  "diff_CNN_F_minus_CNN_P_weak_not_identified": {
+    "point": -10.0,
+    "ci95": [
+      -20.6,
+      -2.8
+    ]
+  },
+  "diff_CNN_F_minus_CNN_P_weak_called_severe": {
+    "point": -10.0,
+    "ci95": [
+      -20.6,
+      -2.8
+    ]
+  },
+  "diff_CNN_F_minus_CNN_P_weak_called_normal": {
+    "point": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_F_weak_recall": {
+    "point": 0.015686274509803866,
+    "ci95": [
+      0.0,
+      0.04705882352941182
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_F_weak_precision": {
+    "point": 0.0038461538461538325,
+    "ci95": [
+      0.0,
+      0.009345794392523366
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_F_weak_f1": {
+    "point": 0.009872439914161979,
+    "ci95": [
+      0.0,
+      0.0272509923383956
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_F_weak_not_identified": {
+    "point": -1.6,
+    "ci95": [
+      -4.8,
+      0.0
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_F_weak_called_severe": {
+    "point": -1.6,
+    "ci95": [
+      -4.8,
+      0.0
+    ]
+  },
+  "diff_CNN_PF_minus_CNN_F_weak_called_normal": {
+    "point": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  }
+}

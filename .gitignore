@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.DS_Store
+
+# 원천 데이터: `python src/prepare_data.py`가 UCI 공식 ZIP을 받아 SHA-256을 확인하고 다시 만든다
+data/raw/
+data/processed/
+
+# 보고서 빌드 도구와 화면 점검용 렌더링
+report/node_modules/
+report/_qa/

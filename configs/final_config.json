@@ -1,0 +1,20 @@
+{
+  "frozen_on": "2026-11-23, after initial experiments B, E1-E5 on train/validation only",
+  "seeds": [0, 1, 2, 3, 4],
+  "recipe": {
+    "norm": "timestep",
+    "fusion": "mid",
+    "epochs": 60,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.3,
+    "class_weight": true,
+    "aug_noise": 0.0,
+    "aug_scale": 0.0
+  },
+  "selection": "per run, the epoch with the highest validation macro-F1 (ties: lower validation loss)",
+  "baselines": {"logistic_regression": "C chosen on validation from [0.01, 0.1, 1, 10, 100, 1000]",
+                "random_forest": "500 trees, min_samples_leaf=2, class_weight=balanced, seeds as above"},
+  "split": "splits/split_assignment.csv (seed 2026)"
+}
