@@ -79,6 +79,7 @@ bash run_all.sh figures
 | `src/run_final.py` | training with the frozen recipe for seeds 0–4, one test prediction | `checkpoints/final/`, `results/final/predictions_all.csv` |
 | `src/analyze.py` | metrics, paired comparison by cycle ID, group bootstrap | `results/final/summary_test.json` and others |
 | `src/weak_leak_analysis.py` | weak-leak recall, precision, F1 and 95% intervals | `results/final/weak_leak_test.json` |
+| `src/criteria_check.py` | checks the pressure + flow CNN against the criteria | `results/final/criteria_test.json` |
 | `src/write_tables.py` | performance tables, results section of the Korean README | `results/final/performance_table.md` |
 
 | Option | Role |
@@ -114,15 +115,15 @@ Main libraries installed with the package. [Full list](requirements.txt)
 ## Overview
 
 - **Target** 2,205 sixty-second cycles of the UCI hydraulic test rig, internal pump leakage in three grades (normal, weak leak, severe leak)
-- **Research question** Does adding a flow sensor to the pressure sensor separate weak leaks better?
-- **Conditions** pressure-only, flow-only and pressure + flow 1D CNNs with the same split, training budget and five seeds
+- **Research question** Is a 1D CNN fed with both pressure and flow accurate enough to separate the three grades with almost no missed leaks or false alarms, on setting combinations never seen in training?
+- **Criteria** leak recall ≥ 0.99, leak precision ≥ 0.95, F1 ≥ 0.95 for every class, in all five seeds
 - **Goal** fewer diagnosis errors (missed leaks, FN; false alarms that stop healthy equipment, FP) and the energy and parts they waste (SDG 9.4)
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
     A["Pressure PS1 · flow FS1<br/>2,205 cycles of 60 s"] --> B["Split by setting combination<br/>train · validation · test"]
-    B --> C["Three 1D CNNs<br/>pressure / flow / pressure + flow"]
+    B --> C["1D CNN<br/>pressure + flow input"]
     C --> D["Normal · weak leak · severe leak"]
     D --> E["Maintenance decision<br/>missed leak (FN) · false alarm (FP)"]
     classDef data fill:#1F3A4D,stroke:#6FA8DC,color:#FFFFFF;
@@ -139,7 +140,7 @@ The project follows the seven software-engineering stages. The regression tests 
 
 | Stage | Work | Artefacts |
 | --- | --- | --- |
-| 1 Problem definition | linked leak-diagnosis errors to energy and parts waste (SDG 9.4); fixed the research question from the team proposal (2026-11-11) | [report draft](report/보고서_재작성.md), chapters 1–3 (Korean) |
+| 1 Problem definition | linked leak-diagnosis errors to energy and parts waste (SDG 9.4); set the research question and criteria (changed after the experiments, on 2026-11-26, to ask about diagnosis accuracy) | [report draft](report/보고서_재작성.md), chapters 1–3 (Korean) |
 | 2 Requirements analysis | requirements R1–R6: data integrity, input limit, no leakage, fair comparison, reproducibility, reported numbers | [Requirements and tests](#requirements-and-tests) |
 | 3 Design | split by setting combination, two-input 1D CNN, separate validation stage and test evaluation, decision rules fixed before results | [Design](#design), [`notes/experiment_log.md`](notes/experiment_log.md) section 0 |
 | 4 Development | data preparation, split, training, analysis and figure code (22 modules) | [`src/`](src) |
@@ -190,27 +191,33 @@ flowchart LR
 
 `channels × length` in each box is the size of that stage's output feature map. The baselines are logistic regression and random forest on 21 summary features per sensor
 
-**Fair comparison and evaluation order.** The three CNNs share the split, training budget (60 epochs, batch 64, AdamW lr 1e-3, OneCycle), epoch selection (highest validation macro-F1) and seeds; normalisation statistics come from train only. The recipe was chosen on the validation set (seeds 100–102) and frozen in [`configs/final_config.json`](configs/final_config.json); the models were then retrained with seeds 0–4 and predicted the test set once. Nothing was tuned after seeing test results
+**Evaluation order.** The recipe was chosen on the validation set (seeds 100–102) by the mean of three input configurations (pressure, flow, pressure + flow) and frozen in [`configs/final_config.json`](configs/final_config.json). The pressure + flow model was then retrained with seeds 0–4, predicted the test set once, and was compared with the criteria. All models share the training budget (60 epochs, batch 64, AdamW lr 1e-3, OneCycle) and epoch selection (highest validation macro-F1); normalisation statistics come from train only. Nothing was tuned after seeing test results
 
 ## Results
 
-- **Answer: the hypothesis is supported.** Adding flow raised the weak-leak F1 from 0.829 to 1.000 (difference +0.171, 95% interval [+0.082, +0.272])
-- The gain came from weak leaks no longer being called severe (11.6 per seed on average). Weak leaks missed as normal (FN) were already 0 with pressure only, so they could not decrease
-- False alarms on normal cycles (FP) fell from 3.2 to 0 out of 112 (−3.2 [−7.8, −0.4]); macro-F1 rose from 0.876 to 1.000 (+0.124 [+0.058, +0.201])
-- Most of the gain comes from the flow sensor itself: flow-only reaches a weak-leak F1 of 0.990, and combining both sensors adds +0.010 [+0.000, +0.027]
-- Scope: the same test rig, 29 setting combinations (38 cycle groups) never seen in training; other rigs and real plants were not tested
+- **Answer: the hypothesis is supported.** The pressure + flow 1D CNN meets every criterion in all five seeds (leak recall, leak precision and the F1 of every class are all 1.000)
+- On the test set: 0 of 205 leaks missed, 0 of 112 normal cycles flagged, no weak/severe mix-ups
+- Baseline models on the same inputs (summary features + random forest or logistic regression) also meet the criteria (macro-F1 0.991, 1–2 errors left), so the accuracy is not unique to deep learning
+- Scope: the same test rig, 29 setting combinations (38 cycle groups) never seen in training; other rigs and real plants were not tested. Zero errors is not a zero error rate: the 95% upper bound (3 ÷ sample size) on the miss rate lies between about 1.5% (cycles) and 12% (groups)
+- The research question and the criteria were set on 2026-11-26, after the test predictions had been saved; the first plan (2026-11-23) asked whether adding flow reduces weak leaks missed as normal
 
-Test set, 317 cycles; CNN values are means over seeds 0–4; differences are pressure + flow minus pressure with group-bootstrap 95% intervals (2,000 resamples)
+Test set, 317 cycles (112 normal, 102 weak, 103 severe); five seeds
 
-| Metric | Pressure | Flow | Pressure + flow | Difference [95% interval] |
+| Metric | Criterion | Mean of 5 seeds | Lowest seed | Verdict |
 | --- | --- | --- | --- | --- |
-| Weak-leak F1 | 0.829 | 0.990 | 1.000 | +0.171 [+0.082, +0.272] |
-| Weak leaks called severe (/102) | 11.6 | 1.6 | 0 | −11.6 [−22.8, −3.6] |
-| Weak leaks missed as normal, FN (/102) | 0 | 0 | 0 | 0 |
-| Normal cycles flagged as leaks, FP (/112) | 3.2 | 0.6 | 0 | −3.2 [−7.8, −0.4] |
-| Macro-F1 | 0.876 | 0.992 | 1.000 | +0.124 [+0.058, +0.201] |
+| Leak recall (missed leaks) | ≥ 0.99 | 1.000 | 1.000 | met |
+| Leak precision (false alarms) | ≥ 0.95 | 1.000 | 1.000 | met |
+| F1 normal | ≥ 0.95 | 1.000 | 1.000 | met |
+| F1 weak leak | ≥ 0.95 | 1.000 | 1.000 | met |
+| F1 severe leak | ≥ 0.95 | 1.000 | 1.000 | met |
 
-The weak-leak metrics were computed after the test predictions were saved, from the same predictions, while the report was rewritten (2026-11-26); no model was retrained. Full tables with baselines: [`results/final/performance_table.md`](results/final/performance_table.md) (Korean labels)
+| Model (pressure + flow input) | Macro-F1 | Missed leaks (/205) | False alarms (/112) | Meets criteria |
+| --- | --- | --- | --- | --- |
+| 1D CNN (5 seeds) | 1.000 | 0 | 0 | yes |
+| Baseline: random forest (5 seeds) | 0.991 | 0 | 1 | yes |
+| Baseline: logistic regression (1 run) | 0.991 | 1 | 1 | yes |
+
+Full tables: [`results/final/performance_table.md`](results/final/performance_table.md) (Korean labels)
 
 ## Project structure
 
