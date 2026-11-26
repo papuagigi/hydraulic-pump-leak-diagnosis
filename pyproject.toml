@@ -1,0 +1,23 @@
+# Install into the project's own virtual environment, in editable mode:
+#   uv pip install --python .venv/bin/python -e .      (or, with pip:  pip install -e .)
+# Editable mode is required: common.py finds data/, splits/ and results/ relative to its own file,
+# so the modules must stay in src/ and not be copied into site-packages.
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hydraulic-pump-leak-diagnosis"
+version = "1.0.0"
+description = "Internal-leak diagnosis of a hydraulic pump from pressure (PS1) and flow (FS1) time series with 1D CNNs"
+readme = "README.md"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+# Library modules that the scripts and tests import. The scripts run as `python src/<name>.py`.
+py-modules = ["common", "data", "metrics", "models", "train", "baseline", "plot_style"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
