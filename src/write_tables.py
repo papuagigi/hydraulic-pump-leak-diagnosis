@@ -21,7 +21,7 @@ def n(v):
 def main():
     T, I, BV, B = D["test"], D["initial"], D["baseline_val"], D["boot"]
     L = []
-    L.append("#### 초기 실험 (train·validation만, seed 100·101·102, validation macro-F1 평균 ± 표준편차)\n")
+    L.append("#### validation set으로 설정 고르기 (train·validation만 사용, seed 100·101·102, validation macro-F1 평균 ± 표준편차)\n")
     L.append("| 단계 | 바꾼 것 | 압력 | 유량 | 압력+유량 | 결정 |")
     L.append("|---|---|---|---|---|---|")
     L.append(f"| B | 요약 특징 + 로지스틱 회귀 (C는 val로 선택) | {BV['P']['lr']:.3f} | {BV['F']['lr']:.3f} | {BV['PF']['lr']:.3f} | 기준선 |")
@@ -33,7 +33,7 @@ def main():
         L.append(f"| {tag} | {what} | {iv(tag + '_P')} | {iv(tag + '_F')} | {iv(tag + '_PF')} | {dec} |")
     L.append(f"| E3 | late fusion (PF만) | - | - | {iv('E3_PF_late')} | 기각 |")
     L.append("")
-    L.append(f"#### 최종 test (운전 {D['split']['test']['total']}회: 정상 {D['split']['test']['c'][0]} · 약한 {D['split']['test']['c'][1]} · "
+    L.append(f"#### test set으로 최종 비교 (운전 {D['split']['test']['total']}회: 정상 {D['split']['test']['c'][0]} · 약한 {D['split']['test']['c'][1]} · "
              f"심한 {D['split']['test']['c'][2]}; CNN·RF는 seed 0~4 평균)\n")
     L.append("| 모델 | macro-F1 (평균 ± sd) [95% t-구간] | 약한→정상 미탐 | 정상→누설 오경보 | 심한→정상 미탐 | 약한→심한 | 심한→약한 |")
     L.append("|---|---|---|---|---|---|---|")
@@ -47,6 +47,24 @@ def main():
                  f"{n(t['normal_FA_mean'])}/{t['n_normal']} | {n(t['severe_missed_mean'])}/{t['n_severe']} | "
                  f"{n(t['weak_as_severe_mean'])}/{t['n_weak']} | {n(t['severe_as_weak_mean'])}/{t['n_severe']} |")
     L.append("")
+    W = load_json(RESULT_DIR / "final" / "weak_leak_test.json")
+    nw = W["n_weak_test"]
+    L.append(f"#### 약한 누설 구분 (test 약한 누설 {nw}회, CNN seed 0~4 평균, 차이 = 압력+유량 − 압력, 그룹 bootstrap 95% 구간)\n")
+    L.append("| 약한 누설 지표 | 압력 | 유량 | 압력+유량 | 차이 [95% 구간] |")
+    L.append("|---|---|---|---|---|")
+    for key, lab, fmt in [("weak_recall", "재현율", "ratio"), ("weak_precision", "정밀도", "ratio"), ("weak_f1", "F1", "ratio"),
+                          ("weak_called_severe", "심한 누설로 판단", "count"), ("weak_called_normal", "정상으로 놓침(미탐)", "count")]:
+        d = W[f"diff_CNN_PF_minus_CNN_P_{key}"]
+        if fmt == "ratio":
+            cells = [f"{W[f'CNN_{s}_{key}']['point']:.3f}" for s in ("P", "F", "PF")]
+            diff = f"{d['point']:+.3f} [{d['ci95'][0]:+.3f}, {d['ci95'][1]:+.3f}]"
+        else:
+            cells = [f"{n(W[f'CNN_{s}_{key}']['point'])}/{nw}" for s in ("P", "F", "PF")]
+            diff = f"{d['point']:+.1f} [{d['ci95'][0]:+.1f}, {d['ci95'][1]:+.1f}]"
+        L.append(f"| {lab} | {' | '.join(cells)} | {diff} |")
+    L.append("")
+    L.append("약한 누설 지표는 test 예측을 저장한 뒤 보고서를 다시 쓰면서(2026-11-26) 같은 예측으로 계산했다"
+             "(`src/weak_leak_analysis.py`). 모델은 다시 학습하지 않았다.\n")
     pp = D["paired_mean"]["CNN_P->CNN_PF"]
     L.append("#### 운전 ID 짝 비교 (같은 seed의 CNN 압력 → CNN 압력+유량, 5 seed 평균)\n")
     L.append("| 항목 | 압력 단독은 틀리고 두 센서는 맞음 | 반대 경우 |")
