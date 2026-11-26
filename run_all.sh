@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Re-run the whole pipeline from the official UCI archive to figures and the deck.
+# Re-run the whole pipeline from the official UCI archive to figures, the report and the deck,
+# then run the regression tests.
 # Usage: bash run_all.sh            (all steps)
-#        bash run_all.sh figures    (only regenerate figures/deck from saved results)
+#        bash run_all.sh figures    (no training: analysis, figures, tables, report and deck from saved results)
 set -euo pipefail
 cd "$(dirname "$0")"
 PY=.venv/bin/python
@@ -15,9 +16,15 @@ if [[ "${1:-all}" != "figures" ]]; then
 fi
 $PY src/eda.py                     # EDA figures fig01-fig04, raw sample table (needs data + split only)
 $PY src/analyze.py                 # metrics, paired comparison, bootstrap, error analysis
+$PY src/weak_leak_analysis.py      # weak-leak recall/precision/F1 with group bootstrap -> results/final/weak_leak_test.json
 $PY src/confound_check.py          # recording-order / temperature check (TS1 used only here)
 $PY src/walkthrough.py             # fig13: one test cycle through the trained PF model
 $PY src/make_figures.py            # fig05-fig12, fig14
+$PY src/make_doc_figures.py        # report figures figures/doc/doc_*
+$PY src/make_report_figures.py     # report figures figures/doc/rep_*
+$PY src/make_report2_figures.py    # report figures figures/doc/r2_*
 $PY src/export_deck_data.py        # report/deck_data.json
 $PY src/write_tables.py            # results/final/performance_table.md and README result tables
 NODE_PATH=report/node_modules node report/build_deck.js   # report/최종보고서_유압펌프_내부누설진단.pptx
+NODE_PATH=report/node_modules node report/build_report_docx.js report/보고서_재작성.md report/보고서_재작성_유압펌프_내부누설진단.docx
+$PY -m unittest discover -s tests  # regression tests R1-R6
