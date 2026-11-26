@@ -21,6 +21,7 @@ class ReportedNumbersTest(unittest.TestCase):
         pr = pd.read_csv(FIN / "predictions_all.csv")
         cls.test = pr[pr.split == "test"]
         cls.summary = {d["model"]: d for d in read_json(FIN / "summary_test.json")}
+        cls.criteria = read_json(FIN / "criteria_test.json")
 
     def runs(self, model):
         from metrics import evaluate
@@ -34,18 +35,26 @@ class ReportedNumbersTest(unittest.TestCase):
             self.assertAlmostEqual(np.mean([x["normal_false_alarm"][0] for x in r]), s["normal_FA_mean"], places=9, msg=m)
             self.assertAlmostEqual(np.mean([x["weak_missed_as_normal"][0] for x in r]), s["weak_missed_mean"], places=9, msg=m)
 
-    def test_headline_numbers_of_the_report(self):
-        self.assertAlmostEqual(self.summary["CNN_P"]["macro_f1_mean"], 0.876, places=3)
-        self.assertEqual(self.summary["CNN_PF"]["macro_f1_mean"], 1.0)
-        self.assertAlmostEqual(self.summary["CNN_P"]["normal_FA_mean"], 3.2)     # false alarms out of 112 normal cycles
-        self.assertEqual(self.summary["CNN_P"]["weak_missed_mean"], 0.0)         # weak leaks called normal out of 102
+    def test_criteria_file_matches_the_saved_predictions(self):
+        main, runs = self.criteria["main"], self.runs("CNN_PF")
+        self.assertEqual(len(runs), main["n_runs"])
+        self.assertAlmostEqual(np.mean([x["leak_detection_recall"] for x in runs]), main["leak_recall"]["mean"], places=9)
+        self.assertAlmostEqual(np.mean([x["leak_detection_precision"] for x in runs]), main["leak_precision"]["mean"], places=9)
+        for i, key in enumerate(("f1_normal", "f1_weak", "f1_severe")):
+            self.assertAlmostEqual(np.mean([x["f1"][i] for x in runs]), main[key]["mean"], places=9, msg=key)
 
-    def test_weak_leak_f1_matches_the_saved_analysis(self):
-        w = read_json(FIN / "weak_leak_test.json")
-        for m, expected in (("CNN_P", 0.829), ("CNN_F", 0.990), ("CNN_PF", 1.0)):
-            f1 = float(np.mean([x["f1"][1] for x in self.runs(m)]))
-            self.assertAlmostEqual(f1, w[f"{m}_weak_f1"]["point"], places=9, msg=m)
-            self.assertAlmostEqual(f1, expected, places=3, msg=m)
+    def test_headline_numbers_of_the_report(self):
+        c, m = self.criteria, self.criteria["main"]
+        self.assertEqual(c["criteria"], {"leak_recall": 0.99, "leak_precision": 0.95,
+                                         "f1_normal": 0.95, "f1_weak": 0.95, "f1_severe": 0.95})
+        self.assertTrue(m["meets_all"])                        # every seed meets every criterion
+        for key in c["criteria"]:
+            self.assertEqual(m[key]["min"], 1.0, key)          # 1.000 in every seed
+        self.assertEqual(m["missed_leaks"]["max"], 0)          # out of 205 leak cycles
+        self.assertEqual(m["false_alarms"]["max"], 0)          # out of 112 normal cycles
+        ref = c["reference"]
+        self.assertAlmostEqual(ref["RF_PF"]["macro_f1"]["mean"], 0.991, places=3)
+        self.assertTrue(ref["RF_PF"]["meets_all"] and ref["LR_PF"]["meets_all"])   # the baselines pass too
 
 
 if __name__ == "__main__":

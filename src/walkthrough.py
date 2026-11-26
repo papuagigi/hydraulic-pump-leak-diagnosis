@@ -42,6 +42,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cycle", type=int, default=None)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--pf-only", action="store_true",
+                    help="panel 4 shows the pressure+flow model only; writes figures/doc/r2_walkthrough_pf.png instead of fig13")
     a = ap.parse_args()
     P, F, y, tab = get_arrays()
     if a.cycle is None:
@@ -101,8 +103,8 @@ def main():
     ax.set_title("③ 결합 64×600 → trunk → 128×150 특징 지도 (→ 시간 평균 128개)", loc="left", fontsize=9.5)
     ax.set_ylabel("채널"); ax.set_xlabel("s"); ax.grid(False)
     ax = fig.add_subplot(gs[:, 2])
-    names = [("P", "압력 단독"), ("F", "유량 단독"), ("PF", "압력+유량")]
-    yb = np.arange(3)
+    names = [("PF", "압력+유량")] if a.pf_only else [("P", "압력 단독"), ("F", "유량 단독"), ("PF", "압력+유량")]
+    yb = np.arange(len(names))
     for j, (k, lab) in enumerate(names):
         left = 0
         for c in range(3):
@@ -112,10 +114,17 @@ def main():
                 ax.text(left + probs[k][c] / 2, j, f"{probs[k][c]:.2f}", ha="center", va="center", color="white",
                         fontsize=8.5, fontweight="bold")
             left += probs[k][c]
-    ax.set_yticks(yb, ["압력", "유량", "압+유"]); ax.set_xlim(0, 1); ax.invert_yaxis()
+    ax.set_yticks(yb, ["압+유"] if a.pf_only else ["압력", "유량", "압+유"]); ax.set_xlim(0, 1); ax.invert_yaxis()
+    if a.pf_only:
+        ax.set_ylim(2.5, -2.5)   # one thin bar in the middle of the tall panel
     ax.set_title(f"④ 확률 (seed {a.seed})", loc="left", fontsize=9.5); ax.set_xlabel("확률"); ax.grid(False)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=1, fontsize=8)
     r = tab.iloc[i]
+    if a.pf_only:
+        fig.savefig(FIG_DIR / "doc" / "r2_walkthrough_pf.png")
+        plt.close(fig)
+        print("wrote figures/doc/r2_walkthrough_pf.png", probs["PF"])
+        return
     fig.savefig(FIG_DIR / "fig13_walkthrough.png")
     plt.close(fig)
     save_json({"cycle_id": cid, "y_true": int(y[i]), "seed": a.seed, "shapes": shapes, "probs": probs,

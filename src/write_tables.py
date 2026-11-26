@@ -19,7 +19,7 @@ def n(v):
 
 
 def main():
-    T, I, BV, B = D["test"], D["initial"], D["baseline_val"], D["boot"]
+    I, BV = D["initial"], D["baseline_val"]
     L = []
     L.append("#### validation set으로 설정 고르기 (train·validation만 사용, seed 100·101·102, validation macro-F1 평균 ± 표준편차)\n")
     L.append("| 단계 | 바꾼 것 | 압력 | 유량 | 압력+유량 | 결정 |")
@@ -33,54 +33,31 @@ def main():
         L.append(f"| {tag} | {what} | {iv(tag + '_P')} | {iv(tag + '_F')} | {iv(tag + '_PF')} | {dec} |")
     L.append(f"| E3 | late fusion (PF만) | - | - | {iv('E3_PF_late')} | 기각 |")
     L.append("")
-    L.append(f"#### test set으로 최종 비교 (운전 {D['split']['test']['total']}회: 정상 {D['split']['test']['c'][0]} · 약한 {D['split']['test']['c'][1]} · "
-             f"심한 {D['split']['test']['c'][2]}; CNN·RF는 seed 0~4 평균)\n")
-    L.append("| 모델 | macro-F1 (평균 ± sd) [95% t-구간] | 약한→정상 미탐 | 정상→누설 오경보 | 심한→정상 미탐 | 약한→심한 | 심한→약한 |")
-    L.append("|---|---|---|---|---|---|---|")
-    names = {"LR_P": "LR 압력", "LR_F": "LR 유량", "LR_PF": "LR 압력+유량", "RF_P": "RF 압력", "RF_F": "RF 유량",
-             "RF_PF": "RF 압력+유량", "CNN_P": "CNN 압력", "CNN_F": "CNN 유량", "CNN_PF": "CNN 압력+유량"}
-    for m, lab in names.items():
-        t = T[m]
-        ci = t.get("macro_f1_ci95")
-        cis = f" [{ci[0]:.3f}, {ci[1]:.3f}]" if ci else " (1회)"
-        L.append(f"| {lab} | {t['macro_f1_mean']:.3f} ± {t['macro_f1_sd']:.3f}{cis} | {n(t['weak_missed_mean'])}/{t['n_weak']} | "
-                 f"{n(t['normal_FA_mean'])}/{t['n_normal']} | {n(t['severe_missed_mean'])}/{t['n_severe']} | "
-                 f"{n(t['weak_as_severe_mean'])}/{t['n_weak']} | {n(t['severe_as_weak_mean'])}/{t['n_severe']} |")
-    L.append("")
-    W = load_json(RESULT_DIR / "final" / "weak_leak_test.json")
-    nw = W["n_weak_test"]
-    L.append(f"#### 약한 누설 구분 (test 약한 누설 {nw}회, CNN seed 0~4 평균, 차이 = 압력+유량 − 압력, 그룹 bootstrap 95% 구간)\n")
-    L.append("| 약한 누설 지표 | 압력 | 유량 | 압력+유량 | 차이 [95% 구간] |")
+    C = load_json(RESULT_DIR / "final" / "criteria_test.json")
+    nt = C["n_test"]; n_leak = nt["weak"] + nt["severe"]; M = C["main"]
+    L.append(f"#### test set으로 최종 판단 (운전 {nt['total']}회: 정상 {nt['normal']} · 약한 {nt['weak']} · 심한 {nt['severe']}; "
+             "압력+유량 1D CNN, seed 0~4)\n")
+    L.append("| 지표 | 판단 기준 | seed 5개 평균 | 가장 낮은 seed | 판정 |")
     L.append("|---|---|---|---|---|")
-    for key, lab, fmt in [("weak_recall", "재현율", "ratio"), ("weak_precision", "정밀도", "ratio"), ("weak_f1", "F1", "ratio"),
-                          ("weak_called_severe", "심한 누설로 판단", "count"), ("weak_called_normal", "정상으로 놓침(미탐)", "count")]:
-        d = W[f"diff_CNN_PF_minus_CNN_P_{key}"]
-        if fmt == "ratio":
-            cells = [f"{W[f'CNN_{s}_{key}']['point']:.3f}" for s in ("P", "F", "PF")]
-            diff = f"{d['point']:+.3f} [{d['ci95'][0]:+.3f}, {d['ci95'][1]:+.3f}]"
-        else:
-            cells = [f"{n(W[f'CNN_{s}_{key}']['point'])}/{nw}" for s in ("P", "F", "PF")]
-            diff = f"{d['point']:+.1f} [{d['ci95'][0]:+.1f}, {d['ci95'][1]:+.1f}]"
-        L.append(f"| {lab} | {' | '.join(cells)} | {diff} |")
+    labels = {"leak_recall": "누설 recall (미탐)", "leak_precision": "누설 precision (오경보)", "f1_normal": "정상 F1",
+              "f1_weak": "약한 누설 F1", "f1_severe": "심한 누설 F1"}
+    for k, t in C["criteria"].items():
+        ok = all(r[k] >= t for r in M["per_seed"].values())
+        L.append(f"| {labels[k]} | {t:.2f} 이상 | {M[k]['mean']:.3f} | {M[k]['min']:.3f} | {'충족' if ok else '미달'} |")
+    L.append(f"| 미탐 수 (누설 {n_leak}회 중) | - | {n(M['missed_leaks']['mean'])} | - | - |")
+    L.append(f"| 오경보 수 (정상 {nt['normal']}회 중) | - | {n(M['false_alarms']['mean'])} | - | - |")
     L.append("")
-    L.append("약한 누설 지표는 test 예측을 저장한 뒤 보고서를 다시 쓰면서(2026-11-26) 같은 예측으로 계산했다"
-             "(`src/weak_leak_analysis.py`). 모델은 다시 학습하지 않았다.\n")
-    pp = D["paired_mean"]["CNN_P->CNN_PF"]
-    L.append("#### 운전 ID 짝 비교 (같은 seed의 CNN 압력 → CNN 압력+유량, 5 seed 평균)\n")
-    L.append("| 항목 | 압력 단독은 틀리고 두 센서는 맞음 | 반대 경우 |")
-    L.append("|---|---|---|")
-    L.append(f"| 약한 누설: 정상으로 놓침 | {n(pp['weak_missed_by_CNN_P_detected_by_CNN_PF'])} | {n(pp['weak_detected_by_CNN_P_missed_by_CNN_PF'])} |")
-    L.append(f"| 심한 누설: 정상으로 놓침 | {n(pp['severe_missed_by_CNN_P_detected_by_CNN_PF'])} | {n(pp['severe_detected_by_CNN_P_missed_by_CNN_PF'])} |")
-    L.append(f"| 정상: 누설 경보 | {n(pp['normal_FA_by_CNN_P_fixed_by_CNN_PF'])} | {n(pp['normal_ok_by_CNN_P_FA_by_CNN_PF'])} |")
-    L.append(f"| 누설: 심각도 오분류 | {n(pp['severity_wrong_by_CNN_P_fixed_by_CNN_PF'])} | {n(pp['severity_right_by_CNN_P_wrong_by_CNN_PF'])} |")
-    L.append("")
-    L.append("#### test 그룹 bootstrap (2,000회, 등급 안에서 test 그룹 재표집, seed 평균 지표의 차이와 95% 구간)\n")
-    L.append("| 비교 | macro-F1 차이 | 정상 오경보 차이 | 약한 누설 미탐 차이 |")
-    L.append("|---|---|---|---|")
-    for a, b, lab in [("CNN_P", "CNN_PF", "압력+유량 − 압력"), ("CNN_P", "CNN_F", "유량 − 압력"), ("CNN_F", "CNN_PF", "압력+유량 − 유량")]:
-        f = B[f"diff_{b}_minus_{a}_macro_f1"]; fa = B[f"diff_{b}_minus_{a}_normal_FA"]; wm = B[f"diff_{b}_minus_{a}_weak_missed"]
-        L.append(f"| {lab} | {f['point']:+.3f} [{f['ci95'][0]:+.3f}, {f['ci95'][1]:+.3f}] | {fa['point']:+.1f} [{fa['ci95'][0]:+.1f}, {fa['ci95'][1]:+.1f}] | "
-                 f"{wm['point']:+.1f} [{wm['ci95'][0]:+.1f}, {wm['ci95'][1]:+.1f}] |")
+    L.append(f"판정: seed 5개 모두 모든 기준 {'충족' if M['meets_all'] else '미달'}. 연구 질문과 판단 기준은 test 예측을 저장한 뒤"
+             "(2026-11-26) 정했다(`src/criteria_check.py`).\n")
+    L.append("#### 같은 압력+유량 입력을 쓴 모델 (test, 기준 모델은 참고)\n")
+    L.append("| 모델 | macro-F1 (평균 ± sd) | 누설 recall | 누설 precision | F1 정상 / 약한 / 심한 | 미탐 | 오경보 | 기준 충족 |")
+    L.append("|---|---|---|---|---|---|---|---|")
+    names = {"RF_PF": "기준 모델: 랜덤 포레스트 (seed 5개)", "LR_PF": "기준 모델: 로지스틱 회귀 (1회)"}
+    for lab, x in [("1D CNN (seed 5개)", M)] + [(names[m], C["reference"][m]) for m in ("RF_PF", "LR_PF")]:
+        L.append(f"| {lab} | {x['macro_f1']['mean']:.3f} ± {x['macro_f1']['sd']:.3f} | {x['leak_recall']['mean']:.3f} | "
+                 f"{x['leak_precision']['mean']:.3f} | {x['f1_normal']['mean']:.3f} / {x['f1_weak']['mean']:.3f} / "
+                 f"{x['f1_severe']['mean']:.3f} | {n(x['missed_leaks']['mean'])}/{n_leak} | {n(x['false_alarms']['mean'])}/{nt['normal']} | "
+                 f"{'예' if x['meets_all'] else '아니오'} |")
     md = "\n".join(L) + "\n"
     (RESULT_DIR / "final" / "performance_table.md").write_text(md, encoding="utf-8")
     readme = ROOT / "README.md"

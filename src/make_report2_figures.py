@@ -245,18 +245,18 @@ def experiment_design():
     box(ax, 3.4, 4.75, 3.15, 1.3, "validation 306회\n설정과 epoch를 고름", LIGHT["blue"], ec=ps.BLUE, fs=8.4)
     box(ax, 6.75, 4.75, 3.2, 1.3, "test 317회\n마지막에 1번만 평가", LIGHT["orange"], ec=ps.ORANGE, fs=8.4)
     ax.text(0.05, 6.12, "데이터 3묶음의 역할 (설정 조합 단위로 나눔, 4.3.3)", fontsize=8.4, weight="bold")
-    box(ax, 0.05, 2.0, 4.55, 2.15, "", "white", ec=ps.BLUE, lw=1.2)
+    box(ax, 0.05, 1.3, 4.55, 2.85, "", "white", ec=ps.BLUE, lw=1.2)
     ax.text(0.2, 3.85, "단계 A. validation set으로 설정 고르기", fontsize=8.4, weight="bold", color=ps.BLUE)
-    ax.text(0.2, 3.5, "· seed 100·101·102\n· 정규화·결합 위치·증강·학습 길이를\n  하나씩 바꿔 validation macro-F1 비교\n· 채택 규칙은 결과를 보기 전에 정함",
+    ax.text(0.2, 3.5, "· seed 100·101·102\n· 정규화·결합 위치·증강·학습 길이를\n  하나씩 바꿔 validation macro-F1 비교\n· 세 입력 구성(압력·유량·압력+유량) 평균\n· 채택 규칙은 결과를 보기 전에 정함",
             fontsize=7.8, va="top", linespacing=1.4)
-    box(ax, 5.4, 2.0, 4.55, 2.15, "", "white", ec=ps.ORANGE, lw=1.2)
-    ax.text(5.55, 3.85, "단계 B. test set으로 최종 비교", fontsize=8.4, weight="bold", color=ps.ORANGE)
-    ax.text(5.55, 3.5, "· 고른 설정을 고정\n· seed 0~4로 다시 학습(epoch는 validation)\n· test를 1번 예측해 센서 조건 비교\n· 이 결과를 보고 다시 조정하지 않음",
+    box(ax, 5.4, 1.3, 4.55, 2.85, "", "white", ec=ps.ORANGE, lw=1.2)
+    ax.text(5.55, 3.85, "단계 B. test set으로 최종 판단", fontsize=8.4, weight="bold", color=ps.ORANGE)
+    ax.text(5.55, 3.5, "· 고른 설정을 고정\n· seed 0~4로 다시 학습(epoch는 validation)\n· test를 1번 예측해 판단 기준과 비교\n· 이 결과를 보고 다시 조정하지 않음",
             fontsize=7.8, va="top", linespacing=1.4)
     arrow(ax, (4.62, 3.05), (5.38, 3.05), lw=1.3)
     ax.text(5.0, 3.25, "설정\n고정", ha="center", va="bottom", fontsize=7.4, color=ps.INK2, linespacing=1.1)
-    box(ax, 0.05, 0.2, 9.9, 1.35, "비교 조건: 압력 단독·유량 단독·압력+유량 CNN, 요약 특징 + 로지스틱 회귀·랜덤 포레스트(기준 모델)\n"
-        "같게 둔 것: 분할, 학습 설정, 60 epoch, 가중치 선택 기준(validation macro-F1 최고 epoch)", LIGHT["gray"], fs=7.6)
+    box(ax, 0.05, 0.05, 9.9, 1.05, "진단 모델: 압력+유량 1D CNN (설정 선택에는 처음 계획대로 압력 단독·유량 단독 모델도 함께 학습)\n"
+        "판단 기준: 누설 recall 0.99 이상, 누설 precision 0.95 이상, 등급별 F1 0.95 이상 (seed 5개 모두)", LIGHT["gray"], fs=7.6)
     fig.savefig(OUT / "r2_experiment_design.png"); plt.close(fig)
 
 
@@ -332,11 +332,83 @@ def pair(files, labels, out, h=520):
     canvas_.save(OUT / out)
 
 
+# ---------------------------------------------------------------- research question: criteria and confusion matrix
+def criteria():
+    c = json.loads((RESULT_DIR / "final" / "criteria_test.json").read_text(encoding="utf-8"))
+    m, crit = c["main"], c["criteria"]
+    rows = [("leak_recall", "누설 recall\n(미탐이 적을수록 높음)"), ("leak_precision", "누설 precision\n(오경보가 적을수록 높음)"),
+            ("f1_normal", "정상 F1"), ("f1_weak", "약한 누설 F1"), ("f1_severe", "심한 누설 F1")]
+    seeds = sorted(m["per_seed"], key=int)
+    offs = np.linspace(-0.16, 0.16, len(seeds))
+    fig, ax = plt.subplots(figsize=(W, 3.5))
+    n = len(rows)
+    for i, (k, _) in enumerate(rows):
+        y = n - 1 - i
+        t = crit[k]
+        ax.plot([t, t], [y - 0.3, y + 0.3], color=RED, lw=1.4, ls="--", zorder=2)
+        ax.text(t - 0.002, y + 0.3, f"기준 {t:.2f}", ha="right", va="center", fontsize=7.4, color=RED)
+        vals = [m["per_seed"][s][k] for s in seeds]
+        ax.scatter(vals, y + offs, s=22, color=ps.BLUE, edgecolor="white", linewidth=0.6, zorder=3)
+        ax.text(1.004, y, f"{np.mean(vals):.3f}", va="center", fontsize=8.2, color=ps.INK)
+    ax.set_yticks(range(n), [lab for _, lab in rows][::-1], fontsize=8)
+    ax.set_xlim(0.90, 1.014); ax.set_ylim(-0.6, n - 0.4)
+    ax.set_xlabel("값 (1.000이 가장 좋음). 오른쪽 숫자 = seed 5개 평균")
+    ax.set_title("압력+유량 1D CNN과 판단 기준 (test 317회, seed 5개)", loc="left", fontsize=9.5)
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], marker="o", ls="", color=ps.BLUE, markersize=5, label="seed별 값 (5개)"),
+               Line2D([], [], color=RED, ls="--", lw=1.4, label="판단 기준 (이 값 이상)")]
+    ax.legend(handles=handles, loc="lower left", fontsize=7.8, frameon=True)
+    fig.tight_layout(); fig.savefig(OUT / "r2_criteria.png"); plt.close(fig)
+
+
+def confusion_pf():
+    from matplotlib.colors import LinearSegmentedColormap
+    pr = pd.read_csv(RESULT_DIR / "final" / "predictions_all.csv")
+    t = pr[(pr.split == "test") & (pr.model == "CNN_PF")]
+    cms = [pd.crosstab(g.y_true, g.y_pred).reindex(index=[0, 1, 2], columns=[0, 1, 2], fill_value=0).to_numpy()
+           for _, g in t.groupby("seed")]
+    cm = np.mean(cms, axis=0)
+    names = ["정상", "약한 누설", "심한 누설"]
+    fig, ax = plt.subplots(figsize=(4.6, 3.6))
+    ax.imshow(cm, cmap=LinearSegmentedColormap.from_list("b", ["#ffffff", ps.BLUE]), vmin=0, vmax=cm.max())
+    tag = {(1, 0): "미탐(FN)", (2, 0): "미탐(FN)", (0, 1): "오경보(FP)", (0, 2): "오경보(FP)", (1, 2): "등급 혼동", (2, 1): "등급 혼동"}
+    for i in range(3):
+        for j in range(3):
+            v = cm[i, j]
+            ax.text(j, i - (0.08 if (i, j) in tag else 0), f"{v:.0f}" if float(v).is_integer() else f"{v:.1f}",
+                    ha="center", va="center", fontsize=11, color="white" if v > cm.max() / 2 else ps.INK)
+            if (i, j) in tag:
+                ax.text(j, i + 0.26, tag[(i, j)], ha="center", va="center", fontsize=7, color=RED if "혼동" not in tag[(i, j)] else ps.INK2)
+    ax.set_xticks(range(3), names); ax.set_yticks(range(3), names)
+    ax.set_xlabel("모델의 판단"); ax.set_ylabel("실제 등급"); ax.grid(False)
+    ax.set_title("압력+유량 1D CNN의 test 혼동 행렬\n(운전 수, seed 5개 평균)", loc="left", fontsize=9.5)
+    fig.tight_layout(); fig.savefig(OUT / "r2_confusion_pf.png"); plt.close(fig)
+
+
+def learning_curves_pf():
+    runs = json.loads((RESULT_DIR / "final" / "runs.json").read_text(encoding="utf-8"))
+    pf = sorted((d for d in runs.values() if isinstance(d, dict) and d.get("cfg", {}).get("sensors") == "PF"), key=lambda d: d["seed"])
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(W, 2.8))
+    for d in pf:
+        h = d["history"]; ep = [x["epoch"] for x in h]
+        a1.plot(ep, [x["train_loss"] for x in h], color=ps.BLUE, lw=0.9, alpha=0.85)
+        a1.plot(ep, [x["val_loss"] for x in h], color=ps.ORANGE, lw=0.9, alpha=0.85, ls="--")
+        a2.plot(ep, [x["val_macro_f1"] for x in h], color=ps.AQUA, lw=0.9, alpha=0.9)
+        hb = next(x for x in h if x["epoch"] == d["best_epoch"])
+        a2.scatter([d["best_epoch"]], [hb["val_macro_f1"]], s=16, color=ps.INK, zorder=3)
+    a1.set_yscale("log"); a1.set_xlabel("epoch"); a1.set_ylabel("loss (로그 눈금)")
+    a1.minorticks_off(); a1.set_yticks([1, 0.1, 0.01, 0.001], ["1", "0.1", "0.01", "0.001"])
+    a1.set_title("train loss(실선)와 validation loss(점선)", loc="left", fontsize=9)
+    a2.set_xlabel("epoch"); a2.set_ylabel("validation macro-F1"); a2.set_ylim(0.5, 1.02)
+    a2.set_title("validation macro-F1 (점 = 선택된 epoch)", loc="left", fontsize=9)
+    fig.tight_layout(); fig.savefig(OUT / "r2_learning_pf.png"); plt.close(fig)
+
+
 if __name__ == "__main__":
     ps.apply()
     OUT.mkdir(parents=True, exist_ok=True)
     maintenance(); quadrant(); class_counts(); preprocess_flow(); group_split(); lenet_model(); experiment_design()
-    weak_outcomes(); ci_forest()
+    weak_outcomes(); ci_forest(); criteria(); confusion_pf(); learning_curves_pf()
     pair(["injection_molding_robot.jpg", "excavator.jpg"], ["(가) 공장의 생산 설비", "(나) 유압으로 팔을 움직이는 굴착기"], "r2_industry.png")
     pair(["pressure_sensor_ru.jpg", "turbine_flowmeter.png"], ["(가) 산업용 압력 센서", "(나) 터빈 유량계 구조"], "r2_sensors.png")
     print("wrote", sorted(p.name for p in OUT.glob("r2_*.png")))
