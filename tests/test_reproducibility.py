@@ -40,6 +40,10 @@ class SavedCheckpointTest(unittest.TestCase):
         saved = saved[(saved.model == "CNN_PF") & (saved.seed == 0) & (saved.split == "test")].set_index("cycle_id")
         cids = prep.tab["cycle_id"].to_numpy()[idx]
         np.testing.assert_array_equal(prob.argmax(1), saved.loc[cids, "y_pred"].to_numpy())
+        saved_prob = saved.loc[cids, ["p0", "p1", "p2"]].to_numpy()   # computed on MPS when the results were made
+        # CPU vs MPS float32 rounding: measured max |difference| 3.6e-7 (seeds 0-4). 1e-4 leaves room for
+        # other hardware but still fails if a different model or normalisation produced the probabilities.
+        np.testing.assert_allclose(prob, saved_prob, rtol=0, atol=1e-4)
 
 
 if __name__ == "__main__":

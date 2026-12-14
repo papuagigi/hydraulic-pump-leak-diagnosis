@@ -18,6 +18,16 @@
 
 ### 설치
 
+저장소 받기
+
+```sh
+git clone https://github.com/papuagigi/hydraulic-pump-leak-diagnosis.git
+```
+
+```sh
+cd hydraulic-pump-leak-diagnosis
+```
+
 Python 3.12 이상 필요. 저장소 루트에서 프로젝트 전용 가상환경을 만든 뒤 편집 가능 모드로 패키지 설치
 
 ```sh
@@ -230,7 +240,7 @@ flowchart LR
 - 범위: 같은 시험 장치에서 train에 없던 설정 조합 29개(운전 그룹 38개)로 잰 결과. 다른 장치나 실제 현장에서는 검증하지 않음
 - 연구 질문과 판단 기준은 test 예측을 저장한 뒤(2026-11-26) 정함
 
-근거와 그림은 [보고서 원고](report/보고서_재작성.md) 6장과 Word 보고서 `report/보고서_재작성_유압펌프_내부누설진단.docx`에 있음. 아래 표는 `src/write_tables.py`가 저장된 결과에서 만듦
+근거와 그림은 [보고서 원고](report/보고서_재작성.md) 6장과 [Word 보고서](report/보고서_재작성_유압펌프_내부누설진단.docx)에 있음. 아래 표는 `src/write_tables.py`가 저장된 결과에서 만듦
 
 <!-- RESULTS:START -->
 #### validation set으로 설정 고르기 (train·validation만 사용, seed 100·101·102, validation macro-F1 평균 ± 표준편차)
@@ -321,7 +331,8 @@ flowchart TB
 | [`results/final/`](results/final) | 운전별 test 예측, 성능표, 판단 기준 확인(`criteria_test.json`), 보고서에 쓰지 않은 추가 분석 |
 | [`figures/`](figures) | 분석 그림 `fig01`~`fig14`, 보고서 그림 `figures/doc/` |
 | [`notes/experiment_log.md`](notes/experiment_log.md) | 실험 기록 (사전 결정 → 관찰 → 결정, 정정 내역) |
-| [`report/`](report) | 보고서 원고와 Word 보고서(현재본 `보고서_재작성`), PPT 빌더 |
+| [`report/`](report) | 보고서 원고(`보고서_재작성.md`)와 Word 보고서, 발표 대본 원고(`발표대본_유압펌프_내부누설진단.md`), Word·PPT 빌더, 이전 버전(`report/archive/`) |
+| (저장소 밖) 팀 폴더 `01_발표자료/`, `02_보고서/` | 제출한 PPT(Keynote에서 직접 고친 최종본)와 발표 대본 Word. 저장소에는 넣지 않음. `run_all.sh`는 이 폴더가 있을 때만 Word 보고서를 복사 |
 | [`assets/`](assets) | README 배너 |
 | [`run_all.sh`](run_all.sh) | 전체 재실행 |
 | [`pyproject.toml`](pyproject.toml) | 패키지 설치 설정 |

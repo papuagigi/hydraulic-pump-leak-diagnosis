@@ -27,6 +27,7 @@ $PY src/make_report_figures.py     # report figures figures/doc/rep_*
 $PY src/make_report2_figures.py    # report figures figures/doc/r2_*
 $PY src/export_deck_data.py        # report/deck_data.json
 $PY src/write_tables.py            # results/final/performance_table.md and README result tables
-NODE_PATH=report/node_modules node report/build_deck.js   # report/최종보고서_유압펌프_내부누설진단.pptx
-NODE_PATH=report/node_modules node report/build_report_docx.js report/보고서_재작성.md report/보고서_재작성_유압펌프_내부누설진단.docx
+NODE_PATH=report/node_modules node report/build_deck.js   # earlier 24-slide deck -> report/archive/최종보고서_유압펌프_내부누설진단.pptx
+NODE_PATH=report/node_modules node report/build_report_docx.js   # Word report -> report/보고서_재작성_유압펌프_내부누설진단.docx
+if [[ -d ../02_보고서 ]]; then cp report/보고서_재작성_유압펌프_내부누설진단.docx ../02_보고서/; fi   # team-folder copy; skipped in a fresh clone
 $PY -m unittest discover -s tests  # regression tests R1-R6

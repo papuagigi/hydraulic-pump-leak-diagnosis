@@ -18,6 +18,16 @@
 
 ### Installation
 
+Get the repository
+
+```sh
+git clone https://github.com/papuagigi/hydraulic-pump-leak-diagnosis.git
+```
+
+```sh
+cd hydraulic-pump-leak-diagnosis
+```
+
 Requires Python 3.12 or later. From the repository root, create a project-only virtual environment and install the package in editable mode
 
 ```sh
@@ -231,7 +241,8 @@ Full tables: [`results/final/performance_table.md`](results/final/performance_ta
 | [`results/`](results) | validation-stage results, per-cycle test predictions, metrics, bootstrap |
 | [`figures/`](figures) | analysis figures `fig01`–`fig14`, report figures in `figures/doc/` |
 | [`notes/experiment_log.md`](notes/experiment_log.md) | experiment log (Korean) |
-| [`report/`](report) | report draft and Word report (current version `보고서_재작성`), deck builder |
+| [`report/`](report) | report draft (`보고서_재작성.md`) and Word report, presentation script draft (`발표대본_유압펌프_내부누설진단.md`), Word and deck builders, earlier versions (`report/archive/`) |
+| (outside the repository) team folder `01_발표자료/`, `02_보고서/` | the submitted deck (final version edited by hand in Keynote) and the presentation script in Word; not in this repository. `run_all.sh` copies the Word report there only when the folder exists |
 | [`run_all.sh`](run_all.sh) | full re-run |
 | [`pyproject.toml`](pyproject.toml) | package install setup |
 

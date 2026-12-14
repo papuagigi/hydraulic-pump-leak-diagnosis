@@ -119,4 +119,4 @@ wrote report/deck_data.json with keys: ['audit', 'split', 'samples', 'initial', 
 | 유량 − 압력 | +0.115 [+0.050, +0.194] | -2.6 [-7.6, +1.0] | +0.0 [+0.0, +0.0] |
 | 압력+유량 − 유량 | +0.008 [+0.001, +0.020] | -0.6 [-1.8, +0.0] | +0.0 [+0.0, +0.0] |
 
-wrote /Users/juyeonkim/Documents/경희대학교 26-2학기 관련 문서/인공지능/hydraulic_pump_diagnosis_claude/report/최종보고서_유압펌프_내부누설진단.pptx
+wrote report/최종보고서_유압펌프_내부누설진단.pptx

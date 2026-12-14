@@ -1,6 +1,8 @@
 // Build a Word report from a markdown source (single source of the text).
 // Usage:  NODE_PATH=report/node_modules node report/build_report_docx.js [source.md] [output.docx]
-//         (defaults: report/보고서_교정본.md -> report/최종보고서_유압펌프_내부누설진단.docx)
+//         (defaults: report/보고서_재작성.md -> report/보고서_재작성_유압펌프_내부누설진단.docx;
+//          run_all.sh then copies it to 팀플/02_보고서/ when this repo sits in the team folder;
+//          the earlier 보고서_교정본.md and its Word file are in report/archive/)
 // Markdown subset: # title, ##/###/#### headings, > box, | tables |, - and 1. lists, ```text code```,
 // ![alt|w=50](picture.png|jpg|gif) with an optional width in % of the text width, "그림 N." captions.
 const fs = require("fs");
@@ -8,8 +10,8 @@ const path = require("path");
 const D = require("docx");
 
 const DIR = __dirname;
-const SRC = path.resolve(process.argv[2] || path.join(DIR, "보고서_교정본.md"));
-const OUT = path.resolve(process.argv[3] || path.join(DIR, "최종보고서_유압펌프_내부누설진단.docx"));
+const SRC = path.resolve(process.argv[2] || path.join(DIR, "보고서_재작성.md"));
+const OUT = path.resolve(process.argv[3] || path.join(DIR, "보고서_재작성_유압펌프_내부누설진단.docx"));
 const SRC_DIR = path.dirname(SRC);
 // Latin text is Arial. Korean text uses the theme's East Asian font (Malgun Gothic on Windows, the system sans on a Mac);
 // "__KR__" is turned into w:eastAsiaTheme when the file is written.

@@ -8,7 +8,7 @@ const pptxgen = require("pptxgenjs");
 const ROOT = path.resolve(__dirname, "..");
 const FIG = (f) => path.join(ROOT, "figures", f);
 const D = JSON.parse(fs.readFileSync(path.join(__dirname, "deck_data.json"), "utf8"));
-const OUT = path.join(__dirname, "최종보고서_유압펌프_내부누설진단.pptx");
+const OUT = path.join(__dirname, "archive", "최종보고서_유압펌프_내부누설진단.pptx");   // first 24-slide deck (2026-11-24), kept as an earlier version
 const SKILL_THEME = process.env.APPLY_THEME_JS;
 
 const THEME = {
